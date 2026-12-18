@@ -9,4 +9,6 @@
 	<Tw>1173.15</Tw>
 	<isothermal>true</isothermal>
 	<gas_mech>grimech.dat</gas_mech>
+	<reltol>1e-7</reltol>
+	<abstol>1e-10</abstol>
 </plug>

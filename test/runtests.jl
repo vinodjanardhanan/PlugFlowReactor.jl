@@ -16,6 +16,13 @@ using IdealGas, RxnHelperUtils, SurfaceReactions, ReactionCommons, GasphaseReact
         @test retcode == Symbol("Success")
     end
 
+    @testset "Testing methanation chemistry" begin        
+        input_file = joinpath("plug_methanation", "plug.xml")
+        retcode = plug(input_file, lib_dir, surfchem=true)
+        @test retcode == Symbol("Success")
+    end
+
+
     @testset "Testing gas chemistry of h2 + o2" begin        
         input_file = joinpath("plug_h2o2", "plug.xml")
 

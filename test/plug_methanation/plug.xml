@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<plug>
+	<gasphase>CH4 H2 CO2 H2O CO O2 N2</gasphase>
+	<molefractions>CO2=0.2,H2=0.8</molefractions>
+	<T>560.0</T>
+	<p>1e5</p>
+	<length>0.01</length>
+	<dia>0.004</dia>
+	<u>0.07</u>
+	<Tw>560.0</Tw>
+	<isothermal>true</isothermal>
+	<cat-geom-factor>300</cat-geom-factor>
+	<reltol>1e-12</reltol>
+	<abstol>1e-15</abstol>
+	<surface_mech>methanation.xml</surface_mech>
+</plug>

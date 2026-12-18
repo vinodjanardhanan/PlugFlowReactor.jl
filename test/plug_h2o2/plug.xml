@@ -8,5 +8,7 @@
 	<u>0.1</u>
 	<Tw>1073.15</Tw>
 	<isothermal>true</isothermal>
+	<reltol>1e-8</reltol>
+	<abstol>1e-10</abstol>
 	<gas_mech>h2o2.dat</gas_mech>
 </plug>

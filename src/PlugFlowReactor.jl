@@ -14,7 +14,7 @@ global os_streams
 This is the calling function for executing the plug reactor with userdefined rate calculation
 #   Method-1
 plug(input_file::AbstractString, lib_dir::AbstractString; sens= false, surfchem=false, gaschem=false)
--   input_file: the xml input file for batch reactor
+-   input_file: the xml input file for plug flow reactor
 -   lib_dir: the direcrtory in which the data files are present. It must be the relative path
 -   user_defined: A function which calculates the species source terms, to be supplied by the user  
 """
@@ -106,6 +106,13 @@ function plug(input_file::AbstractString, lib_dir::AbstractString, sens, chem::C
 
     #Read the surface area per unit length
     local cat_geom = get_value_from_xml(xmlroot,"cat-geom-factor")
+
+    #Read the absolute tolerance
+    local absTol = get_value_from_xml(xmlroot,"abstol")
+
+    #Read the relative tolerance
+    local relTol = get_value_from_xml(xmlroot,"reltol")
+
 
     #Read the temperature condition     
     isothermal = lowercase(get_text_from_xml(xmlroot,"isothermal")) == "true" ? true : false
@@ -200,7 +207,7 @@ function plug(input_file::AbstractString, lib_dir::AbstractString, sens, chem::C
 
     alg = CVODE_BDF()    
     cb = FunctionCallingCallback(write_out_put)    
-    sol = solve(prob, alg, reltol=1e-6, abstol=1e-10, save_everystep=false,callback=cb);        
+    sol = solve(prob, alg, reltol=relTol, abstol=absTol, save_everystep=false,callback=cb);        
     
     
     close(s_stream)
@@ -227,15 +234,19 @@ may only contain species that are present at the inlet
 -   geometry : tuple of reactor geometry (dia,cat_geom)      
     -   dia: reactor diameter 
     -   cat_geom : enhancement factor for the reaction rate due to the catalyst geometry effect
+-   solver_control : tuple of solver control parameters (relTol, absTol)
+    -  relTol : relative tolerance for the ODE solver
+    -  absTol : absolute tolerance for the ODE solver
 """
-function plug(inlet_comp, T, p, vel, l; chem, thermo_obj, md, geometry)
+function plug(inlet_comp, T, p, vel, l; chem, thermo_obj, md, geometry, solver_control = (1e-6, 1e-10))
 
     dia = geometry[Symbol("dia")]    
     Ac = π*dia^2/4.0
     As_per_unit_length = π*dia
     cat_geom = geometry[Symbol("cat_geom")]
     geom = (Ac,As_per_unit_length,cat_geom)    
-
+    absTol = solver_control[2]
+    relTol = solver_control[1]
     function  get_mole_fracs(species, inlet_comp)
         mole_fracs = zeros(length(species))
         for k in eachindex(species)
@@ -286,7 +297,7 @@ function plug(inlet_comp, T, p, vel, l; chem, thermo_obj, md, geometry)
     t_span = (0, l)
     prob = ODEProblem(residual!, soln, t_span, params)
     alg = CVODE_BDF()
-    sol = solve(prob, alg , reltol = 1e-6, abstol=1e-10, save_everystep=false)
+    sol = solve(prob, alg , reltol = relTol, abstol=absTol, save_everystep=false)
     mass_fracs = sol.u[end][1:end-1]
     mole_fracs = zeros(length(mass_fracs))
     massfrac_to_molefrac!(mole_fracs, mass_fracs, thermo_obj.molwt)    

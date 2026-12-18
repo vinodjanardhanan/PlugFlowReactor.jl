@@ -8,6 +8,8 @@
 	<dia>0.005</dia>
 	<u>0.1</u>
 	<Tw>1073.15</Tw>
+	<reltol>1e-8</reltol>
+	<abstol>1e-10</abstol>
 	<isothermal>true</isothermal>
 	<cat-geom-factor>1000</cat-geom-factor>
 </plug>

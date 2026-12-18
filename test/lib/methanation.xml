@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<surface_chemisrty unit="kJ/mol" name="methanation_ni">
+
+    <species>
+        (ni) h(ni) o(ni) ch4(ni) h2o(ni) co2(ni) co(ni)
+        oh(ni) c(ni) hco(ni) ch(ni) ch2(ni) ch3(ni) cooh(ni)
+    </species>
+
+    <site name="(ni)">
+        <coordination>ch4(ni)=1,co(ni)=1.0</coordination>
+        <density unit="mol/cm2">2.66e-09</density>
+        <initial>h2o(ni)=0.4,(ni)=0.6</initial>
+    </site>
+
+    <stick>
+        <rxn id="1">(ni) + (ni) + h2 => h(ni) + h(ni) @ 1.4580e-02</rxn>
+        <rxn id="3">ch4 + (ni) => ch4(ni) @ 1.0640e-02</rxn>
+        <rxn id="5">h2o + (ni) => h2o(ni) @ 1.1630e-01</rxn>
+        <rxn id="7">co2 + (ni) => co2(ni) @ 6.2880e-05</rxn>
+        <rxn id="9">co + (ni) => co(ni) @ 3.7370e-01</rxn>
+    </stick>
+
+    <arrhenius>
+        <rxn id="2">h(ni) + h(ni) => (ni) + (ni) + h2 @ 4.5380e+21 -0.138 96.108</rxn>
+        <rxn id="4">ch4(ni) => ch4 + (ni) @ 2.7930e+15 0.085 36.977</rxn>
+        <rxn id="6">h2o(ni) => (ni) + h2o @ 2.0350e+12 -0.031 61.038</rxn>
+        <rxn id="8">co2(ni) => co2 + (ni) @ 4.9930e+07 0.018 25.831</rxn>
+        <rxn id="10">co(ni) => co + (ni) @ 1.1440e+12 -0.103 111.992</rxn>
+
+        <rxn id="11">(ni) + co2(ni) => o(ni) + co(ni) @ 1.6010e+23 -1.001 89.324</rxn>
+        <rxn id="12">o(ni) + co(ni) => (ni) + co2(ni) @ 5.8060e+19 0.000 123.596</rxn>
+        <rxn id="13">(ni) + co(ni) => o(ni) + c(ni) @ 2.3550e+14 0.000 116.163</rxn>
+        <rxn id="14">o(ni) + c(ni) => (ni) + co(ni) @ 2.5410e+18 0.000 148.077</rxn>
+        <rxn id="15">co(ni) + h(ni) => oh(ni) + c(ni) @ 3.0450e+18 -0.223 105.272</rxn>
+        <rxn id="16">oh(ni) + c(ni) => co(ni) + h(ni) @ 2.1840e+18 0.128 62.778</rxn>
+        <rxn id="17">co(ni) + h(ni) => hco(ni) + (ni) @ 6.8230e+21 -0.979 132.079</rxn>
+        <rxn id="18">hco(ni) + (ni) => co(ni) + h(ni) @ 2.1790e+20 -0.021 0.151</rxn>
+        <rxn id="19">hco(ni) + (ni) => o(ni) + ch(ni) @ 5.1040e+15 0.023 81.719</rxn>
+        <rxn id="20">o(ni) + ch(ni) => hco(ni) + (ni) @ 3.4210e+19 -0.023 110.161</rxn>
+        <rxn id="21">h(ni) + c(ni) => (ni) + ch(ni) @ 1.3270e+24 -0.456 157.655</rxn>
+        <rxn id="22">(ni) + ch(ni) => h(ni) + c(ni) @ 2.6330e+22 0.456 22.255</rxn>
+        <rxn id="23">ch(ni) + h(ni) => ch2(ni) + (ni) @ 3.2100e+25 -0.084 81.051</rxn>
+        <rxn id="24">ch2(ni) + (ni) => ch(ni) + h(ni) @ 6.1560e+24 0.084 95.229</rxn>
+        <rxn id="25">ch2(ni) + h(ni) => ch3(ni) + (ni) @ 7.7780e+22 -0.048 59.452</rxn>
+        <rxn id="26">ch3(ni) + (ni) => ch2(ni) + h(ni) @ 6.1570e+24 0.048 95.878</rxn>
+        <rxn id="27">ch3(ni) + h(ni) => (ni) + ch4(ni) @ 3.6280e+21 -0.048 65.702</rxn>
+        <rxn id="28">(ni) + ch4(ni) => ch3(ni) + h(ni) @ 6.1560e+21 0.048 53.578</rxn>
+        <rxn id="29">o(ni) + h(ni) => oh(ni) + (ni) @ 1.1580e+24 -0.176 104.199</rxn>
+        <rxn id="30">oh(ni) + (ni) => o(ni) + h(ni) @ 7.6960e+19 0.176 29.791</rxn>
+        <rxn id="31">oh(ni) + h(ni) => (ni) + h2o(ni) @ 2.3420e+20 0.075 44.095</rxn>
+        <rxn id="32">(ni) + h2o(ni) => oh(ni) + h(ni) @ 2.9070e+21 -0.075 90.365</rxn>
+        <rxn id="33">oh(ni) + oh(ni) => o(ni) + h2o(ni) @ 1.0110e+20 0.251 95.091</rxn>
+        <rxn id="34">o(ni) + h2o(ni) => oh(ni) + oh(ni) @ 1.8890e+25 -0.251 215.769</rxn>
+        <rxn id="35">h(ni) + co2(ni) => cooh(ni) + (ni) @ 1.2870e+25 -0.460 117.200</rxn>
+        <rxn id="36">cooh(ni) + (ni) => h(ni) + co2(ni) @ 1.2880e+20 0.460 33.800</rxn>
+        <rxn id="37">cooh(ni) + (ni) => oh(ni) + co(ni) @ 6.0320e+23 -0.216 54.368</rxn>
+        <rxn id="38">oh(ni) + co(ni) => cooh(ni) + (ni) @ 1.4530e+21 0.216 97.632</rxn>
+        <rxn id="39">cooh(ni) + h(ni) => hco(ni) + oh(ni) @ 4.2200e+23 -1.145 104.732</rxn>
+        <rxn id="40">hco(ni) + oh(ni) => cooh(ni) + h(ni) @ 3.2460e+19 0.245 16.068</rxn>
+        <rxn id="41">co(ni) + co(ni) => c(ni) + co2(ni) @ 6.3120e+13 0.500 241.679</rxn>
+        <rxn id="42">c(ni) + co2(ni) => co(ni) + co(ni) @ 1.8780e+21 -0.500 239.321</rxn>
+    </arrhenius>
+    <coverage id="14 16 21 42">c(ni)=-105</coverage>
+    <coverage id="10 12 13 15 38">co(ni)=-50</coverage>
+    <coverage id="18">co(ni)=50</coverage>
+    <coverage id="41">co(ni)=-100</coverage>
+</surface_chemisrty>
+

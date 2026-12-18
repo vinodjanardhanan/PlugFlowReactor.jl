@@ -9,6 +9,8 @@
 	<u>0.1</u>
 	<Tw>1073.15</Tw>
 	<isothermal>true</isothermal>
+	<abstol>1e-8</abstol>
+	<reltol>1e-10</reltol>
 	<cat-geom-factor>1000</cat-geom-factor>
 	<surface_mech>ch4ni.xml</surface_mech>
 </plug>
